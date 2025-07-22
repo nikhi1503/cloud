@@ -1,12 +1,12 @@
 {
-  "timestamp": "2025-07-21T20:08:23.980684",
+  "timestamp": "2025-07-22T05:34:49.798940",
   "current_metrics": {
-    "cpu_usage": 0.9546450005694536,
-    "network_traffic": 5.077940829982762,
-    "failed_login_attempts": 94,
+    "cpu_usage": 0.9106544775176513,
+    "network_traffic": 4.257480746059684,
+    "failed_login_attempts": 91,
     "anomaly_score": 1.0
   },
   "anomaly_detected": true,
-  "total_anomalies": 4,
-  "anomaly_rate": 0.16
+  "total_anomalies": 38,
+  "anomaly_rate": 0.3140495867768595
 }

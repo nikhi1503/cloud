@@ -1,5 +1,5 @@
 {
-  "timestamp": "2025-07-22T04:54:04.471092",
+  "timestamp": "2025-07-22T05:25:22.414809",
   "incidents": [],
   "metrics": {
     "instance_info": {
@@ -10,8 +10,8 @@
       "source": "gcloud_compute"
     },
     "cpu_utilization": {
-      "value": 11.87,
-      "timestamp": "2025-07-22T04:54:17.220178",
+      "value": 4.89,
+      "timestamp": "2025-07-22T05:25:32.939183",
       "unit": "percent",
       "status": "NORMAL",
       "instance_name": "alert-monitor-test",
