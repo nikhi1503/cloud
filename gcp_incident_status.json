@@ -1,17 +1,17 @@
 {
-  "timestamp": "2025-07-22T05:25:22.414809",
+  "timestamp": "2025-07-22T05:51:59.953441",
   "incidents": [],
   "metrics": {
     "instance_info": {
-      "status": "RUNNING",
+      "status": "TERMINATED",
       "machine_type": "e2-small",
       "zone": "us-central1-a",
       "last_start": "2025-07-21T15:34:52.998-07:00",
       "source": "gcloud_compute"
     },
     "cpu_utilization": {
-      "value": 4.89,
-      "timestamp": "2025-07-22T05:25:32.939183",
+      "value": 13.52,
+      "timestamp": "2025-07-22T05:52:13.087869",
       "unit": "percent",
       "status": "NORMAL",
       "instance_name": "alert-monitor-test",

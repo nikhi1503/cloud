@@ -20,17 +20,21 @@ class ThreatAlertEmailer:
         self.smtp_server = "smtp.gmail.com"
         self.smtp_port = 587
         
-        # Get email configuration from environment
-        self.sender_email = os.getenv('SENDER_EMAIL', 'nikhil19151915@gmail.com')
+        # Get email configuration from environment (no default values)
+        self.sender_email = os.getenv('SENDER_EMAIL')
         self.sender_password = os.getenv('SENDER_PASSWORD')
-        self.alert_email = os.getenv('ALERT_EMAIL', 'girishgowda5539@gmail.com')
+        self.alert_email = os.getenv('ALERT_EMAIL')
+        
+        # Validate that all required email settings are provided
+        if not self.sender_email:
+            raise ValueError("SENDER_EMAIL must be set in .env file")
+        if not self.sender_password:
+            raise ValueError("SENDER_PASSWORD must be set in .env file")
+        if not self.alert_email:
+            raise ValueError("ALERT_EMAIL must be set in .env file")
         
     def send_threat_alert(self, total_data_points, anomalies_detected, anomaly_rate, analysis_period, summary_stats=None):
         """Send email alert for general threat detection"""
-        if not self.sender_email or not self.sender_password:
-            print("Email configuration missing!")
-            return False
-        
         try:
             msg = MIMEMultipart('alternative')
             msg['From'] = self.sender_email
@@ -108,10 +112,6 @@ class ThreatAlertEmailer:
 
     def send_test_email(self):
         """Send a test email to verify configuration"""
-        if not self.sender_email or not self.sender_password:
-            print("Email configuration missing!")
-            return False
-        
         try:
             message = MIMEMultipart("alternative")
             message["Subject"] = "Test: Threat Detection System"
@@ -152,10 +152,6 @@ class ThreatAlertEmailer:
 
     def send_ddos_alert(self, max_network_traffic, max_cpu_usage, attack_duration, timestamp):
         """Send DDoS attack specific alert"""
-        if not self.sender_email or not self.sender_password:
-            print("Email configuration missing!")
-            return False
-            
         try:
             msg = MIMEMultipart('alternative')
             msg['From'] = self.sender_email
@@ -216,10 +212,6 @@ class ThreatAlertEmailer:
 
     def send_brute_force_alert(self, max_login_attempts, avg_login_attempts, attack_duration, timestamp):
         """Send brute force attack specific alert"""
-        if not self.sender_email or not self.sender_password:
-            print("Email configuration missing!")
-            return False
-            
         try:
             msg = MIMEMultipart('alternative')
             msg['From'] = self.sender_email
@@ -280,10 +272,6 @@ class ThreatAlertEmailer:
 
     def send_resource_exhaustion_alert(self, max_cpu_usage, cpu_trend, duration, timestamp):
         """Send resource exhaustion specific alert"""
-        if not self.sender_email or not self.sender_password:
-            print("Email configuration missing!")
-            return False
-            
         try:
             msg = MIMEMultipart('alternative')
             msg['From'] = self.sender_email
@@ -344,10 +332,6 @@ class ThreatAlertEmailer:
 
     def send_temporal_anomaly_alert(self, off_hours_count, weekend_count, total_anomalies, timestamp):
         """Send temporal anomaly specific alert"""
-        if not self.sender_email or not self.sender_password:
-            print("Email configuration missing!")
-            return False
-            
         try:
             msg = MIMEMultipart('alternative')
             msg['From'] = self.sender_email
@@ -408,10 +392,6 @@ class ThreatAlertEmailer:
 
     def send_ml_anomaly_alert(self, avg_anomaly_score, min_anomaly_score, max_anomaly_score, total_anomalies, timestamp):
         """Send ML anomaly specific alert"""
-        if not self.sender_email or not self.sender_password:
-            print("Email configuration missing!")
-            return False
-            
         try:
             msg = MIMEMultipart('alternative')
             msg['From'] = self.sender_email
@@ -475,14 +455,20 @@ if __name__ == "__main__":
     print("Testing Email Notification System")
     print("=" * 50)
     
-    emailer = ThreatAlertEmailer()
-    
-    print(f"Configured to send alerts to: {emailer.alert_email}")
-    print(f"Sender email: {emailer.sender_email}")
-    
-    success = emailer.send_test_email()
-    
-    if success:
-        print("Email notification system is working!")
-    else:
-        print("Email setup needs configuration.")
+    try:
+        emailer = ThreatAlertEmailer()
+        
+        print(f"Configured to send alerts to: {emailer.alert_email}")
+        print(f"Sender email: {emailer.sender_email}")
+        
+        success = emailer.send_test_email()
+        
+        if success:
+            print("Email notification system is working!")
+        else:
+            print("Email setup needs configuration.")
+    except ValueError as e:
+        print(f"Configuration Error: {e}")
+        print("Please check your .env file and ensure all email settings are provided.")
+    except Exception as e:
+        print(f"Unexpected error: {e}")

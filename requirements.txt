@@ -1,3 +1,4 @@
+# Core Dependencies
 numpy>=1.21.0
 pandas>=1.3.0
 scikit-learn>=1.0.0
@@ -7,6 +8,12 @@ plotly>=5.0.0
 dash>=2.0.0
 jupyter>=1.0.0
 ipykernel>=6.0.0
+
+# Environment and Configuration
+python-dotenv>=0.19.0
+
+# Email Notifications
+smtplib-ssl>=1.0.0
 
 # Cloud Integration Dependencies (optional - install as needed)
 # AWS
@@ -18,9 +25,13 @@ azure-cli>=2.45.0
 azure-monitor-query>=1.1.0
 azure-identity>=1.12.0
 
-# Google Cloud
+# Google Cloud - Enhanced Integration
 google-cloud-monitoring>=2.11.0
 google-cloud-logging>=3.2.0
+google-cloud-secretmanager>=2.12.0
+google-auth>=2.10.0
+google-auth-oauthlib>=0.5.0
+google-auth-httplib2>=0.1.0
 
 # Real-time processing
 websockets>=10.4
