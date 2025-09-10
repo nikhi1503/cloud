@@ -599,11 +599,11 @@ class EnhancedThreatDetectionDashboard:
                     with open(status_file, 'r') as f:
                         gcp_status = json.load(f)
                     
-                    # Check if data is recent (within last 5 minutes)
+                    # Check if data is recent (within last 15 minutes for better reliability)
                     status_time = datetime.fromisoformat(gcp_status['timestamp'].replace('Z', '+00:00'))
                     time_diff = datetime.now() - status_time.replace(tzinfo=None)
                     
-                    if time_diff.total_seconds() < 300:  # 5 minutes
+                    if time_diff.total_seconds() < 900:  # 15 minutes
                         # Use GCP monitoring data
                         metrics = gcp_status.get('metrics', {})
                         instance_info = metrics.get('instance_info', {})

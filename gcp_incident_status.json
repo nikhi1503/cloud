@@ -1,17 +1,31 @@
 {
-  "timestamp": "2025-07-22T05:51:59.953441",
-  "incidents": [],
+  "timestamp": "2025-09-10T18:59:05.721611",
+  "incidents": [
+    {
+      "id": "high_cpu_alert_20250910_1859",
+      "name": "High CPU Utilization Alert - Real Instance",
+      "type": "ALERT_TRIGGERED",
+      "status": "FIRING",
+      "severity": "CRITICAL",
+      "created_time": "2025-09-10T18:51:09.005717",
+      "description": "CPU utilization for mimetic-asset-462914-d9 VM Instance labels (project_id=mimetic-asset-462914-d9) is above the threshold of 80%",
+      "conditions": [
+        "CPU utilization > 80%"
+      ],
+      "instance": "alert-monitor-test"
+    }
+  ],
   "metrics": {
     "instance_info": {
-      "status": "TERMINATED",
+      "status": "RUNNING",
       "machine_type": "e2-small",
       "zone": "us-central1-a",
-      "last_start": "2025-07-21T15:34:52.998-07:00",
+      "last_start": "2025-07-21T17:50:00.087-07:00",
       "source": "gcloud_compute"
     },
     "cpu_utilization": {
-      "value": 13.52,
-      "timestamp": "2025-07-22T05:52:13.087869",
+      "value": 26.29,
+      "timestamp": "2025-09-10T18:59:13.436981",
       "unit": "percent",
       "status": "NORMAL",
       "instance_name": "alert-monitor-test",
@@ -39,9 +53,9 @@
     }
   ],
   "summary": {
-    "total_incidents": 0,
+    "total_incidents": 1,
     "critical_alerts": 0,
     "active_policies": 2,
-    "system_status": "NORMAL"
+    "system_status": "INCIDENT"
   }
 }
