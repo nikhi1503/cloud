@@ -1,0 +1,61 @@
+[2025-09-13 13:13:10] 🚀 Starting Continuous GCP Metric Pusher
+[2025-09-13 13:13:10] Duration: 5 minutes, Interval: 30 seconds
+[2025-09-13 13:13:11] ✅ Connected to GCP project: mimetic-asset-462914-d9
+[2025-09-13 13:13:11] 📊 Pushing metrics - Iteration 1
+[2025-09-13 13:13:12] ❌ Error in iteration 1: 'NoneType' object has no attribute 'CopyFrom'
+[2025-09-13 13:13:22] 📊 Pushing metrics - Iteration 2
+[2025-09-13 13:13:23] ❌ Error in iteration 2: 'NoneType' object has no attribute 'CopyFrom'
+[2025-09-13 13:13:33] 📊 Pushing metrics - Iteration 3
+[2025-09-13 13:13:34] ❌ Error in iteration 3: 'NoneType' object has no attribute 'CopyFrom'
+[2025-09-13 13:13:44] 📊 Pushing metrics - Iteration 4
+[2025-09-13 13:13:45] ❌ Error in iteration 4: 'NoneType' object has no attribute 'CopyFrom'
+[2025-09-13 13:13:55] 📊 Pushing metrics - Iteration 5
+[2025-09-13 13:13:56] ❌ Error in iteration 5: 'NoneType' object has no attribute 'CopyFrom'
+[2025-09-13 13:14:06] 📊 Pushing metrics - Iteration 6
+[2025-09-13 13:14:07] ❌ Error in iteration 6: 'NoneType' object has no attribute 'CopyFrom'
+[2025-09-13 13:14:17] 📊 Pushing metrics - Iteration 7
+[2025-09-13 13:14:18] ❌ Error in iteration 7: 'NoneType' object has no attribute 'CopyFrom'
+[2025-09-13 13:14:28] 📊 Pushing metrics - Iteration 8
+[2025-09-13 13:14:29] ❌ Error in iteration 8: 'NoneType' object has no attribute 'CopyFrom'
+[2025-09-13 13:14:39] 📊 Pushing metrics - Iteration 9
+[2025-09-13 13:14:40] ❌ Error in iteration 9: 'NoneType' object has no attribute 'CopyFrom'
+[2025-09-13 13:14:50] 📊 Pushing metrics - Iteration 10
+[2025-09-13 13:14:51] ❌ Error in iteration 10: 'NoneType' object has no attribute 'CopyFrom'
+[2025-09-13 13:15:01] 📊 Pushing metrics - Iteration 11
+[2025-09-13 13:15:02] ❌ Error in iteration 11: 'NoneType' object has no attribute 'CopyFrom'
+[2025-09-13 13:15:12] 📊 Pushing metrics - Iteration 12
+[2025-09-13 13:15:13] ❌ Error in iteration 12: 'NoneType' object has no attribute 'CopyFrom'
+[2025-09-13 13:15:23] 📊 Pushing metrics - Iteration 13
+[2025-09-13 13:15:24] ❌ Error in iteration 13: 'NoneType' object has no attribute 'CopyFrom'
+[2025-09-13 13:15:34] 📊 Pushing metrics - Iteration 14
+[2025-09-13 13:15:35] ❌ Error in iteration 14: 'NoneType' object has no attribute 'CopyFrom'
+[2025-09-13 13:15:45] 📊 Pushing metrics - Iteration 15
+[2025-09-13 13:15:46] ❌ Error in iteration 15: 'NoneType' object has no attribute 'CopyFrom'
+[2025-09-13 13:15:56] 📊 Pushing metrics - Iteration 16
+[2025-09-13 13:15:57] ❌ Error in iteration 16: 'NoneType' object has no attribute 'CopyFrom'
+[2025-09-13 13:16:07] 📊 Pushing metrics - Iteration 17
+[2025-09-13 13:16:08] ❌ Error in iteration 17: 'NoneType' object has no attribute 'CopyFrom'
+[2025-09-13 13:16:18] 📊 Pushing metrics - Iteration 18
+[2025-09-13 13:16:19] ❌ Error in iteration 18: 'NoneType' object has no attribute 'CopyFrom'
+[2025-09-13 13:16:29] 📊 Pushing metrics - Iteration 19
+[2025-09-13 13:16:30] ❌ Error in iteration 19: 'NoneType' object has no attribute 'CopyFrom'
+[2025-09-13 13:16:40] 📊 Pushing metrics - Iteration 20
+[2025-09-13 13:16:41] ❌ Error in iteration 20: 'NoneType' object has no attribute 'CopyFrom'
+[2025-09-13 13:16:51] 📊 Pushing metrics - Iteration 21
+[2025-09-13 13:16:52] ❌ Error in iteration 21: 'NoneType' object has no attribute 'CopyFrom'
+[2025-09-13 13:17:02] 📊 Pushing metrics - Iteration 22
+[2025-09-13 13:17:03] ❌ Error in iteration 22: 'NoneType' object has no attribute 'CopyFrom'
+[2025-09-13 13:17:13] 📊 Pushing metrics - Iteration 23
+[2025-09-13 13:17:14] ❌ Error in iteration 23: 'NoneType' object has no attribute 'CopyFrom'
+[2025-09-13 13:17:24] 📊 Pushing metrics - Iteration 24
+[2025-09-13 13:17:25] ❌ Error in iteration 24: 'NoneType' object has no attribute 'CopyFrom'
+[2025-09-13 13:17:35] 📊 Pushing metrics - Iteration 25
+[2025-09-13 13:17:36] ❌ Error in iteration 25: 'NoneType' object has no attribute 'CopyFrom'
+[2025-09-13 13:17:46] 📊 Pushing metrics - Iteration 26
+[2025-09-13 13:17:47] ❌ Error in iteration 26: 'NoneType' object has no attribute 'CopyFrom'
+[2025-09-13 13:17:57] 📊 Pushing metrics - Iteration 27
+[2025-09-13 13:17:58] ❌ Error in iteration 27: 'NoneType' object has no attribute 'CopyFrom'
+[2025-09-13 13:18:08] 📊 Pushing metrics - Iteration 28
+[2025-09-13 13:18:09] ❌ Error in iteration 28: 'NoneType' object has no attribute 'CopyFrom'
+[2025-09-13 13:18:19] 🏁 Completed 5-minute metric pushing session
+[2025-09-13 13:18:19] 🌐 Check GCP Metrics Explorer for: custom.googleapis.com/continuous_*

@@ -1,0 +1,46 @@
+{
+  "alertStrategy": {
+    "autoClose": "1800s",
+    "notificationPrompts": [
+      "OPENED",
+      "CLOSED"
+    ]
+  },
+  "combiner": "OR",
+  "conditions": [
+    {
+      "conditionThreshold": {
+        "aggregations": [
+          {
+            "alignmentPeriod": "300s",
+            "crossSeriesReducer": "REDUCE_MAX",
+            "perSeriesAligner": "ALIGN_MEAN"
+          }
+        ],
+        "comparison": "COMPARISON_GT",
+        "duration": "300s",
+        "filter": "resource.type=\"gce_instance\" AND metric.type=\"compute.googleapis.com/instance/cpu/utilization\"",
+        "thresholdValue": 0.8
+      },
+      "displayName": "CPU utilization > 80%"
+    }
+  ],
+  "displayName": "High CPU Utilization Alert - Real Instance",
+  "documentation": {
+    "content": "Alert triggered when CPU utilization exceeds 80% for 5 minutes. This monitors actual CPU usage percentage without requiring monitoring agent.",
+    "mimeType": "text/markdown",
+    "subject": "\ud83d\udd25 HIGH CPU UTILIZATION DETECTED"
+  },
+  "enabled": true,
+  "notificationChannels": [
+    "projects/mimetic-asset-462914-d9/notificationChannels/10768905255284747355",
+    "projects/mimetic-asset-462914-d9/notificationChannels/9511589892592208800",
+    "projects/mimetic-asset-462914-d9/notificationChannels/1205699884604512621",
+    "projects/mimetic-asset-462914-d9/notificationChannels/17168021790619378054"
+  ],
+  "severity": "CRITICAL",
+  "userLabels": {
+    "purpose": "threat-detection-system",
+    "threat-detection": "cpu-utilization-alert"
+  }
+}

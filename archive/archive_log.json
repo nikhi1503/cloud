@@ -1,0 +1,35 @@
+{
+  "timestamp": "2025-07-21T20:16:02.762929",
+  "archived_files": [
+    "show_data_points.py",
+    "test_ingestion.py"
+  ],
+  "core_files_kept": [
+    ".env",
+    "enhanced_dashboard.py",
+    "dashboard_refresher.py",
+    "dashboard_anomaly_generator.py",
+    "README.md",
+    "RUNNABLE_FILES_GUIDE.txt",
+    "system_demo.py",
+    "current_anomaly_data.csv",
+    "PRESENTATION_READY_STATUS.txt",
+    "run_ingestion.py",
+    "run_project.sh",
+    "final_presentation_demo.py",
+    "utils.py",
+    "main.py",
+    "auto_archive.py",
+    "requirements.txt",
+    "enhanced_main.py",
+    "cleanup_unwanted.py",
+    "current_anomaly.json",
+    ".env.template",
+    ".gitignore",
+    "run_project_final.py",
+    "email_notifications.py",
+    "gcp_incident_status.json",
+    "gcp_incident_monitor.py"
+  ],
+  "total_archived": 2
+}

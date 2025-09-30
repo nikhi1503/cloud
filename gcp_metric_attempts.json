@@ -1,0 +1,12 @@
+{
+  "metric_name": "login/failed_attempts",
+  "value": 4.0,
+  "labels": {
+    "email": "test@example.com",
+    "ip_address": "203.0.113.100",
+    "attack_type": "ddos"
+  },
+  "timestamp": "2025-09-18T17:36:17.027815",
+  "project": "mimetic-asset-462914-d9",
+  "status": "simple_metric_attempt"
+}

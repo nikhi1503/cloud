@@ -1,0 +1,29 @@
+[
+  {
+    "timestamp": "2025-09-10T21:06:24.095374",
+    "type": "ddos_alert",
+    "email": "hacker@malicious.com",
+    "ip_address": "198.51.100.50",
+    "phone_number": "+9876543210",
+    "attempt_count": 8,
+    "status": "notification_saved"
+  },
+  {
+    "timestamp": "2025-09-10T21:54:26.137113",
+    "type": "ddos_alert",
+    "email": "nikhilsg19151915@gmail.com",
+    "ip_address": "127.0.0.1",
+    "phone_number": null,
+    "attempt_count": 10,
+    "status": "notification_saved"
+  },
+  {
+    "timestamp": "2025-09-10T23:16:58.657384",
+    "type": "ddos_alert",
+    "email": "hacker@malicious.com",
+    "ip_address": "127.0.0.1",
+    "phone_number": null,
+    "attempt_count": 20,
+    "status": "notification_saved"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "timestamp": "2025-07-19T00:31:56.937419",
+  "anomaly_type": "high_cpu_usage",
+  "cpu_usage": 0.92,
+  "network_traffic": 0.85,
+  "login_attempts": 45,
+  "duration_minutes": 8,
+  "severity": "HIGH",
+  "resource": {
+    "type": "gce_instance",
+    "instance_id": "threat-detection-test-instance",
+    "project_id": "mimetic-asset-462914-d9",
+    "zone": "us-central1-a"
+  },
+  "alert_triggered": true,
+  "incident_created": true
+}

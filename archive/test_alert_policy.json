@@ -1,0 +1,46 @@
+{
+  "alertStrategy": {
+    "autoClose": "1800s",
+    "notificationPrompts": [
+      "OPENED",
+      "CLOSED"
+    ]
+  },
+  "combiner": "OR",
+  "conditions": [
+    {
+      "conditionThreshold": {
+        "aggregations": [
+          {
+            "alignmentPeriod": "60s",
+            "crossSeriesReducer": "REDUCE_MAX",
+            "perSeriesAligner": "ALIGN_MEAN"
+          }
+        ],
+        "comparison": "COMPARISON_GT",
+        "duration": "120s",
+        "filter": "resource.type=\"gce_instance\" AND metric.type=\"compute.googleapis.com/instance/cpu/utilization\"",
+        "thresholdValue": 0.5
+      },
+      "displayName": "CPU utilization > 50% (TEST)"
+    }
+  ],
+  "displayName": "TEST ALERT - Low CPU Threshold",
+  "documentation": {
+    "content": "TEST ALERT: Triggers when CPU exceeds 50% for 2 minutes. For testing notification system.",
+    "mimeType": "text/markdown",
+    "subject": "\ud83e\uddea TEST ALERT - CPU Utilization"
+  },
+  "enabled": true,
+  "notificationChannels": [
+    "projects/mimetic-asset-462914-d9/notificationChannels/10768905255284747355",
+    "projects/mimetic-asset-462914-d9/notificationChannels/9511589892592208800",
+    "projects/mimetic-asset-462914-d9/notificationChannels/1205699884604512621",
+    "projects/mimetic-asset-462914-d9/notificationChannels/17168021790619378054"
+  ],
+  "severity": "WARNING",
+  "userLabels": {
+    "purpose": "testing-notifications",
+    "type": "test-alert"
+  }
+}

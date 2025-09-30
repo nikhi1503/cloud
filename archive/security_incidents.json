@@ -1,0 +1,200 @@
+[
+  {
+    "timestamp": "2025-09-12T16:11:41.648998",
+    "type": "Login Attack",
+    "email": "nikhilsg19151915@gmail.com",
+    "ip_address": "127.0.0.1",
+    "blocked": false,
+    "max_attempts": 3,
+    "time_window": 300
+  },
+  {
+    "timestamp": "2025-09-12T16:12:56.153178",
+    "type": "Login Attack",
+    "email": "victim1@company.com",
+    "ip_address": "192.168.1.102",
+    "blocked": true,
+    "max_attempts": 3,
+    "time_window": 300
+  },
+  {
+    "timestamp": "2025-09-12T16:17:26.491015",
+    "type": "Login Attack",
+    "email": "victim2@company.com",
+    "ip_address": "192.168.1.102",
+    "blocked": true,
+    "max_attempts": 3,
+    "time_window": 300
+  },
+  {
+    "timestamp": "2025-09-12T16:22:58.264693",
+    "type": "Login Attack",
+    "email": "victim1@company.com",
+    "ip_address": "192.168.1.102",
+    "blocked": true,
+    "max_attempts": 3,
+    "time_window": 300
+  },
+  {
+    "timestamp": "2025-09-12T16:27:28.601175",
+    "type": "Login Attack",
+    "email": "victim2@company.com",
+    "ip_address": "192.168.1.102",
+    "blocked": true,
+    "max_attempts": 3,
+    "time_window": 300
+  },
+  {
+    "timestamp": "2025-09-12T17:24:21.096659",
+    "type": "Login Attack",
+    "email": "demo@attack.com",
+    "ip_address": "127.0.0.1",
+    "blocked": false,
+    "max_attempts": 2,
+    "time_window": 300
+  },
+  {
+    "timestamp": "2025-09-12T17:24:21.098742",
+    "type": "Login Attack",
+    "email": "demo@attack.com",
+    "ip_address": "127.0.0.1",
+    "blocked": false,
+    "max_attempts": 2,
+    "time_window": 300
+  },
+  {
+    "timestamp": "2025-09-12T17:24:21.101531",
+    "type": "Login Attack",
+    "email": "demo@attack.com",
+    "ip_address": "127.0.0.1",
+    "blocked": false,
+    "max_attempts": 2,
+    "time_window": 300
+  },
+  {
+    "timestamp": "2025-09-12T17:24:21.104880",
+    "type": "Login Attack",
+    "email": "demo@attack.com",
+    "ip_address": "127.0.0.1",
+    "blocked": false,
+    "max_attempts": 2,
+    "time_window": 300
+  },
+  {
+    "timestamp": "2025-09-12T17:24:21.108052",
+    "type": "Login Attack",
+    "email": "demo@attack.com",
+    "ip_address": "127.0.0.1",
+    "blocked": false,
+    "max_attempts": 2,
+    "time_window": 300
+  },
+  {
+    "timestamp": "2025-09-12T19:10:45.685279",
+    "type": "Login Attack",
+    "email": "nikhilsg19151915@gmail.com",
+    "ip_address": "127.0.0.1",
+    "blocked": false,
+    "max_attempts": 2,
+    "time_window": 300
+  },
+  {
+    "timestamp": "2025-09-12T19:11:15.278628",
+    "type": "Login Attack",
+    "email": "nikhilsg19151915@gmail.com",
+    "ip_address": "127.0.0.1",
+    "blocked": false,
+    "max_attempts": 2,
+    "time_window": 300
+  },
+  {
+    "timestamp": "2025-09-12T19:13:05.496013",
+    "type": "Login Attack",
+    "email": "nikhilsg19151915@gmail.com",
+    "ip_address": "127.0.0.1",
+    "blocked": false,
+    "max_attempts": 2,
+    "time_window": 300
+  },
+  {
+    "timestamp": "2025-09-12T19:13:09.592908",
+    "type": "Login Attack",
+    "email": "nikhilsg19151915@gmail.com",
+    "ip_address": "127.0.0.1",
+    "blocked": false,
+    "max_attempts": 2,
+    "time_window": 300
+  },
+  {
+    "timestamp": "2025-09-12T19:13:15.951311",
+    "type": "Login Attack",
+    "email": "nikhilsg19151915@gmail.com",
+    "ip_address": "127.0.0.1",
+    "blocked": false,
+    "max_attempts": 2,
+    "time_window": 300
+  },
+  {
+    "timestamp": "2025-09-12T19:13:33.486434",
+    "type": "Login Attack",
+    "email": "nikhilsg19151915@gmail.com",
+    "ip_address": "127.0.0.1",
+    "blocked": false,
+    "max_attempts": 2,
+    "time_window": 300
+  },
+  {
+    "timestamp": "2025-09-12T19:19:46.905155",
+    "type": "Login Attack",
+    "email": "test@company.com",
+    "ip_address": "203.0.113.50",
+    "blocked": true,
+    "max_attempts": 2,
+    "time_window": 300
+  },
+  {
+    "timestamp": "2025-09-12T19:27:02.069414",
+    "type": "Login Attack",
+    "email": "nikhilsg19151915@gmail.com",
+    "ip_address": "127.0.0.1",
+    "blocked": false,
+    "max_attempts": 2,
+    "time_window": 300
+  },
+  {
+    "timestamp": "2025-09-12T19:27:28.271627",
+    "type": "Login Attack",
+    "email": "nikhilsg19151915@gmail.com",
+    "ip_address": "127.0.0.1",
+    "blocked": false,
+    "max_attempts": 2,
+    "time_window": 300
+  },
+  {
+    "timestamp": "2025-09-12T19:29:20.343851",
+    "type": "Login Attack",
+    "email": "nikhilsg19151915@gmail.com",
+    "ip_address": "127.0.0.1",
+    "blocked": false,
+    "max_attempts": 2,
+    "time_window": 300
+  },
+  {
+    "timestamp": "2025-09-12T19:29:28.535939",
+    "type": "Login Attack",
+    "email": "nikhilsg19151915@gmail.com",
+    "ip_address": "127.0.0.1",
+    "blocked": false,
+    "max_attempts": 2,
+    "time_window": 300
+  },
+  {
+    "timestamp": "2025-09-12T19:41:05.710554",
+    "type": "Login Attack",
+    "email": "nikhilsg19151915@gmail.com",
+    "ip_address": "127.0.0.1",
+    "blocked": false,
+    "max_attempts": 2,
+    "time_window": 300
+  }
+]

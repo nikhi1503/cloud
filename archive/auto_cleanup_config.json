@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "cleanup_interval_hours": 24,
+  "days_unused_threshold": 3,
+  "last_cleanup": "2025-09-11T21:53:47.608080",
+  "auto_archive_on_startup": true,
+  "exclude_patterns": [
+    "*.json",
+    "*.csv",
+    "*.log"
+  ],
+  "custom_core_files": []
+}

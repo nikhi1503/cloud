@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Enhanced Threat Detection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .admin-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .admin-card h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+        
+        .admin-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 5px;
+            font-weight: 500;
+            transition: transform 0.2s ease;
+        }
+        
+        .admin-button:hover {
+            transform: translateY(-2px);
+        }
+        
+        .admin-button.danger {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+        }
+        
+        .admin-button.warning {
+            background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
+        }
+        
+        .list-item {
+            background: #f8f9fa;
+            padding: 8px 12px;
+            margin: 5px 0;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 14px;
+        }
+        
+        .protected { color: #28a745; }
+        .blocked { color: #dc3545; }
+        
+        .alert {
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .incident-item {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        
+        .incident-header {
+            font-weight: bold;
+            color: #856404;
+            margin-bottom: 8px;
+        }
+        
+        .incident-details {
+            font-size: 14px;
+            color: #6c757d;
+        }
+        
+        .admin-nav {
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .nav-link {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+            text-decoration: none;
+            padding: 8px 16px;
+            margin: 0 5px;
+            border-radius: 20px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .nav-link:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔧 Admin Security Panel</h1>
+            <p>Enhanced Threat Detection System Administration</p>
+            
+            <div class="admin-nav">
+                <a href="{{ url_for('dashboard') }}" class="nav-link">🏠 Dashboard</a>
+                <a href="{{ url_for('admin_config') }}" class="nav-link">⚙️ Admin Config</a>
+                <a href="{{ url_for('security_status') }}" class="nav-link">🔍 Security Status</a>
+                <a href="{{ url_for('logout') }}" class="nav-link">🚪 Logout</a>
+            </div>
+            
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </div>
+        
+        <div class="admin-grid">
+            <div class="admin-card">
+                <h3>📊 System Statistics</h3>
+                <div class="stat-item">
+                    <span>Total Emails Tracked</span>
+                    <strong>{{ stats.total_emails_tracked }}</strong>
+                </div>
+                <div class="stat-item">
+                    <span>Total Login Attempts</span>
+                    <strong>{{ stats.total_attempts }}</strong>
+                </div>
+                <div class="stat-item">
+                    <span>Blocked Emails</span>
+                    <strong class="blocked">{{ stats.blocked_emails }}</strong>
+                </div>
+                <div class="stat-item">
+                    <span>Blocked IPs</span>
+                    <strong class="blocked">{{ stats.blocked_ips }}</strong>
+                </div>
+                <div class="stat-item">
+                    <span>Current Login Threshold</span>
+                    <strong style="color: #667eea;">{{ max_attempts }} attempts</strong>
+                </div>
+            </div>
+            
+            <div class="admin-card">
+                <h3>🛡️ Protected Admin Accounts</h3>
+                {% for email in protected_emails %}
+                    <div class="list-item protected">🛡️ {{ email }}</div>
+                {% endfor %}
+                
+                <form method="POST" action="{{ url_for('admin_cleanup') }}" style="margin-top: 15px;">
+                    <input type="hidden" name="action" value="unblock_protected">
+                    <button type="submit" class="admin-button warning">
+                        🛡️ Unblock Protected Accounts
+                    </button>
+                </form>
+            </div>
+            
+            <div class="admin-card">
+                <h3>⚙️ Security Settings</h3>
+                <p style="margin-bottom: 15px; color: #6c757d;">
+                    Configure login attempt threshold for DDoS detection
+                </p>
+                
+                <form method="POST" action="{{ url_for('admin_cleanup') }}" style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                    <input type="hidden" name="action" value="update_max_attempts">
+                    <label for="max_attempts" style="font-weight: bold; color: #667eea;">Max Login Attempts:</label>
+                    <input type="number" id="max_attempts" name="max_attempts" 
+                           value="{{ max_attempts }}" min="1" max="50" 
+                           style="padding: 8px; border: 1px solid #ddd; border-radius: 5px; width: 80px;">
+                    <button type="submit" class="admin-button" 
+                            onclick="return confirm('Update login attempts threshold to ' + document.getElementById('max_attempts').value + '?')">
+                        💾 Update Threshold
+                    </button>
+                </form>
+                
+                <p style="font-size: 12px; color: #6c757d; margin-top: 10px;">
+                    Current: {{ max_attempts }} failed attempts in 5 minutes will trigger blocking
+                </p>
+            </div>
+            
+            <div class="admin-card">
+                <h3>🚫 Blocked Entities</h3>
+                
+                <h4 style="margin: 15px 0 10px 0; color: #6c757d;">Blocked Emails:</h4>
+                {% if blocked_emails %}
+                    {% for email in blocked_emails %}
+                        <div class="list-item blocked" style="display: flex; justify-content: space-between; align-items: center;">
+                            <span>🚫 {{ email }}</span>
+                            <form method="POST" action="{{ url_for('admin_cleanup') }}" style="display: inline;">
+                                <input type="hidden" name="action" value="unblock_email">
+                                <input type="hidden" name="email" value="{{ email }}">
+                                <button type="submit" class="admin-button" style="padding: 5px 10px; margin: 0; font-size: 12px;"
+                                        onclick="return confirm('Unblock {{ email }}?')">
+                                    🔓 Unblock
+                                </button>
+                            </form>
+                        </div>
+                    {% endfor %}
+                    <div style="margin-top: 15px;">
+                        <form method="POST" action="{{ url_for('admin_cleanup') }}" style="display: inline;">
+                            <input type="hidden" name="action" value="unblock_all_emails">
+                            <button type="submit" class="admin-button warning" 
+                                    onclick="return confirm('Unblock ALL {{ blocked_emails|length }} emails?')">
+                                🔓 Unblock All Emails
+                            </button>
+                        </form>
+                    </div>
+                {% else %}
+                    <div class="list-item">No blocked emails</div>
+                {% endif %}
+                
+                <h4 style="margin: 15px 0 10px 0; color: #6c757d;">Blocked IPs:</h4>
+                {% if blocked_ips %}
+                    {% for ip in blocked_ips %}
+                        <div class="list-item blocked" style="display: flex; justify-content: space-between; align-items: center;">
+                            <span>🌐 {{ ip }}</span>
+                            <form method="POST" action="{{ url_for('admin_cleanup') }}" style="display: inline;">
+                                <input type="hidden" name="action" value="unblock_ip">
+                                <input type="hidden" name="ip" value="{{ ip }}">
+                                <button type="submit" class="admin-button" style="padding: 5px 10px; margin: 0; font-size: 12px;"
+                                        onclick="return confirm('Unblock {{ ip }}?')">
+                                    🔓 Unblock
+                                </button>
+                            </form>
+                        </div>
+                    {% endfor %}
+                    <div style="margin-top: 15px;">
+                        <form method="POST" action="{{ url_for('admin_cleanup') }}" style="display: inline;">
+                            <input type="hidden" name="action" value="unblock_all_ips">
+                            <button type="submit" class="admin-button warning" 
+                                    onclick="return confirm('Unblock ALL {{ blocked_ips|length }} IPs?')">
+                                🔓 Unblock All IPs
+                            </button>
+                        </form>
+                    </div>
+                {% else %}
+                    <div class="list-item">No blocked IPs</div>
+                {% endif %}
+            </div>
+            </div>
+            
+            <div class="admin-card">
+                <h3>🧹 Data Management</h3>
+                <p style="margin-bottom: 15px; color: #6c757d;">
+                    Manage login history and security data
+                </p>
+                
+                <div style="margin-bottom: 20px;">
+                    <h4 style="color: #6c757d; margin-bottom: 10px;">Data Cleanup:</h4>
+                    <form method="POST" action="{{ url_for('admin_cleanup') }}">
+                        <input type="hidden" name="action" value="cleanup_old">
+                        <button type="submit" class="admin-button" 
+                                onclick="return confirm('Clean up old login data?')">
+                            🧹 Clean Old Data
+                        </button>
+                    </form>
+                    
+                    <form method="POST" action="{{ url_for('admin_cleanup') }}">
+                        <input type="hidden" name="action" value="clear_all">
+                        <button type="submit" class="admin-button danger" 
+                                onclick="return confirm('This will delete ALL login history. Continue?')">
+                            🗑️ Clear All History
+                        </button>
+                    </form>
+                </div>
+                
+                <div>
+                    <h4 style="color: #6c757d; margin-bottom: 10px;">Bulk Unblock:</h4>
+                    {% if blocked_emails or blocked_ips %}
+                        <form method="POST" action="{{ url_for('admin_cleanup') }}">
+                            <input type="hidden" name="action" value="unblock_all_emails">
+                            <button type="submit" class="admin-button warning" 
+                                    onclick="return confirm('Unblock ALL blocked emails?')">
+                                📧 Unblock All Emails ({{ blocked_emails|length }})
+                            </button>
+                        </form>
+                        
+                        <form method="POST" action="{{ url_for('admin_cleanup') }}">
+                            <input type="hidden" name="action" value="unblock_all_ips">
+                            <button type="submit" class="admin-button warning" 
+                                    onclick="return confirm('Unblock ALL blocked IPs?')">
+                                🌐 Unblock All IPs ({{ blocked_ips|length }})
+                            </button>
+                        </form>
+                        
+                        <form method="POST" action="{{ url_for('admin_cleanup') }}">
+                            <input type="hidden" name="action" value="unblock_all_entities">
+                            <button type="submit" class="admin-button danger" 
+                                    onclick="return confirm('Unblock EVERYTHING ({{ (blocked_emails|length) + (blocked_ips|length) }} total entities)?')">
+                                🔓 Unblock Everything
+                            </button>
+                        </form>
+                    {% else %}
+                        <p style="color: #6c757d; font-style: italic;">No blocked entities to unblock</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="admin-card">
+            <h3>🚨 Recent Security Incidents</h3>
+            {% if incidents %}
+                {% for incident in incidents %}
+                    <div class="incident-item">
+                        <div class="incident-header">
+                            Security Incident - High Priority
+                        </div>
+                        <div class="incident-details">
+                            <strong>Target:</strong> {{ incident.email }}<br>
+                            <strong>IP:</strong> {{ incident.ip_address }}<br>
+                            <strong>Time:</strong> {{ incident.timestamp }}<br>
+                            <strong>Blocked:</strong> {{ 'Yes' if incident.blocked else 'No (Protected)' }}
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="list-item">No recent security incidents</div>
+            {% endif %}
+        </div>
+        
+
+    </div>
+    
+    <script>
+        // Auto-refresh every 30 seconds
+        setTimeout(function() {
+            location.reload();
+        }, 30000);
+    </script>
+</body>
+</html>

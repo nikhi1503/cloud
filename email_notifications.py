@@ -153,10 +153,7 @@ class ThreatAlertEmailer:
     def send_ddos_alert(self, max_network_traffic, max_cpu_usage, attack_duration, timestamp):
         """Send DDoS attack specific alert"""
         try:
-            msg = MIMEMultipart('alternative')
-            msg['From'] = self.sender_email
-            msg['To'] = self.alert_email
-            msg['Subject'] = f"🚨 CRITICAL: DDoS Attack Detected - {timestamp.strftime('%Y-%m-%d %H:%M:%S')}"
+            subject = f"🚨 CRITICAL: DDoS Attack Detected - {timestamp.strftime('%Y-%m-%d %H:%M:%S')}"
             
             html_content = f"""
             <html>
@@ -195,13 +192,8 @@ class ThreatAlertEmailer:
             </html>
             """
             
-            html_part = MIMEText(html_content, 'html')
-            msg.attach(html_part)
-            
-            with smtplib.SMTP('smtp.gmail.com', 587) as server:
-                server.starttls()
-                server.login(self.sender_email, self.sender_password)
-                server.send_message(msg)
+            msg = self._create_message(subject, html_content)
+            self._send_message(msg)
             
             print(f"DDoS alert email sent to {self.alert_email}")
             return True
@@ -450,6 +442,26 @@ class ThreatAlertEmailer:
         except Exception as e:
             print(f"Failed to send ML anomaly alert: {e}")
             return False
+
+    def _create_message(self, subject, html_content):
+        """Create email message (helper method for DDoS alerts)"""
+        msg = MIMEMultipart('alternative')
+        msg['From'] = self.sender_email
+        msg['To'] = self.alert_email
+        msg['Subject'] = subject
+        
+        html_part = MIMEText(html_content, 'html')
+        msg.attach(html_part)
+        
+        return msg
+    
+    def _send_message(self, msg):
+        """Send email message (helper method for DDoS alerts)"""
+        context = ssl.create_default_context()
+        with smtplib.SMTP(self.smtp_server, self.smtp_port) as server:
+            server.starttls(context=context)
+            server.login(self.sender_email, self.sender_password)
+            server.send_message(msg)
 
 if __name__ == "__main__":
     print("Testing Email Notification System")

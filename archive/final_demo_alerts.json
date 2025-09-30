@@ -1,0 +1,14 @@
+[
+  {
+    "timestamp": "2025-09-11T11:29:18.047613+00:00",
+    "alert_type": "High CPU Usage",
+    "cpu_usage": 80.4,
+    "duration_seconds": 1,
+    "threshold": 80,
+    "status": "CRITICAL",
+    "demo_session": "Final Presentation",
+    "gcp_project": "mimetic-asset-462914-d9",
+    "alert_triggered": true,
+    "notification_sent": true
+  }
+]

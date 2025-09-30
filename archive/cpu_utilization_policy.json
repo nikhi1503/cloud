@@ -1,0 +1,40 @@
+{
+  "displayName": "High CPU Utilization Alert - Real Instance",
+  "documentation": {
+    "content": "Alert triggered when CPU utilization exceeds 80% for 5 minutes. This monitors actual CPU usage percentage without requiring monitoring agent.",
+    "mimeType": "text/markdown",
+    "subject": "\ud83d\udd25 HIGH CPU UTILIZATION DETECTED"
+  },
+  "conditions": [
+    {
+      "displayName": "CPU utilization > 80%",
+      "conditionThreshold": {
+        "filter": "resource.type=\"gce_instance\" AND metric.type=\"compute.googleapis.com/instance/cpu/utilization\"",
+        "comparison": "COMPARISON_GT",
+        "thresholdValue": 0.8,
+        "duration": "300s",
+        "aggregations": [
+          {
+            "alignmentPeriod": "300s",
+            "perSeriesAligner": "ALIGN_MEAN",
+            "crossSeriesReducer": "REDUCE_MAX"
+          }
+        ]
+      }
+    }
+  ],
+  "combiner": "OR",
+  "enabled": true,
+  "severity": "CRITICAL",
+  "alertStrategy": {
+    "autoClose": "1800s",
+    "notificationPrompts": [
+      "OPENED",
+      "CLOSED"
+    ]
+  },
+  "userLabels": {
+    "threat-detection": "cpu-utilization-alert",
+    "purpose": "threat-detection-system"
+  }
+}

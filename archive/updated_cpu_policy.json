@@ -1,0 +1,48 @@
+{
+  "name": "projects/mimetic-asset-462914-d9/alertPolicies/10876800930762107396",
+  "displayName": "High CPU Utilization Alert - Real Instance",
+  "documentation": {
+    "content": "\ud83d\udea8 CRITICAL: CPU utilization exceeds 80% for 5+ minutes. This indicates potential DDoS attack, resource exhaustion, or cryptocurrency mining. Immediate investigation required.",
+    "mimeType": "text/markdown",
+    "subject": "\ud83d\udd25 CRITICAL: High CPU Utilization Detected"
+  },
+  "conditions": [
+    {
+      "displayName": "CPU utilization > 80%",
+      "conditionThreshold": {
+        "filter": "resource.type=\"gce_instance\" AND metric.type=\"compute.googleapis.com/instance/cpu/utilization\"",
+        "comparison": "COMPARISON_GT",
+        "thresholdValue": 0.8,
+        "duration": "300s",
+        "aggregations": [
+          {
+            "alignmentPeriod": "300s",
+            "perSeriesAligner": "ALIGN_MEAN",
+            "crossSeriesReducer": "REDUCE_MAX"
+          }
+        ]
+      }
+    }
+  ],
+  "combiner": "OR",
+  "enabled": true,
+  "severity": "CRITICAL",
+  "alertStrategy": {
+    "autoClose": "1800s",
+    "notificationPrompts": [
+      "OPENED",
+      "CLOSED"
+    ]
+  },
+  "notificationChannels": [
+    "projects/mimetic-asset-462914-d9/notificationChannels/10768905255284747355",
+    "projects/mimetic-asset-462914-d9/notificationChannels/9511589892592208800",
+    "projects/mimetic-asset-462914-d9/notificationChannels/1205699884604512621",
+    "projects/mimetic-asset-462914-d9/notificationChannels/17168021790619378054"
+  ],
+  "userLabels": {
+    "threat-detection": "cpu-utilization-alert",
+    "purpose": "threat-detection-system",
+    "notifications": "enabled"
+  }
+}

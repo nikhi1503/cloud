@@ -1,0 +1,17 @@
+🎯 Simple GCP Metric Pusher
+========================================
+🚀 Pushing metric to GCP project: mimetic-asset-462914-d9
+📊 Current CPU: 94.7%
+💾 Current Memory: 80.8%
+❌ Failed to push demo_cpu_usage: 'NoneType' object has no attribute 'CopyFrom'
+❌ Failed to push demo_memory_usage: 'NoneType' object has no attribute 'CopyFrom'
+❌ Failed to push demo_system_load: 'NoneType' object has no attribute 'CopyFrom'
+
+🎉 Metrics pushed successfully!
+🌐 View in GCP Console:
+   https://console.cloud.google.com/monitoring/metrics-explorer?project=mimetic-asset-462914-d9
+
+🔍 To find metrics in Metrics Explorer:
+   1. Click 'Select a metric'
+   2. Search for: 'custom.googleapis.com'
+   3. Look for: demo_cpu_usage, demo_memory_usage, demo_system_load

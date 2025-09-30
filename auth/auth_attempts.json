@@ -1,0 +1,54 @@
+{
+  "attempts": {
+    "user@project.com": [
+      {
+        "attempt_id": "b7d7ffc4",
+        "timestamp": "2025-09-19T20:17:09.776425",
+        "ip_address": "127.0.0.1",
+        "success": true,
+        "blocked": false,
+        "protected_account": true
+      }
+    ],
+    "itsover999999@gmail.com": [
+      {
+        "attempt_id": "751e5350",
+        "timestamp": "2025-09-19T20:17:29.308834",
+        "ip_address": "127.0.0.1",
+        "success": false,
+        "blocked": false,
+        "protected_account": true
+      },
+      {
+        "attempt_id": "6dbed0d1",
+        "timestamp": "2025-09-19T20:17:36.703118",
+        "ip_address": "127.0.0.1",
+        "success": false,
+        "blocked": false,
+        "protected_account": true
+      },
+      {
+        "attempt_id": "82a86ed4",
+        "timestamp": "2025-09-19T20:17:42.334915",
+        "ip_address": "127.0.0.1",
+        "success": false,
+        "blocked": false,
+        "protected_account": true
+      }
+    ],
+    "test@project.com": [
+      {
+        "attempt_id": "5db501b4",
+        "timestamp": "2025-09-19T20:18:27.410202",
+        "ip_address": "127.0.0.1",
+        "success": true,
+        "blocked": false,
+        "protected_account": true
+      }
+    ]
+  },
+  "blocked_ips": [],
+  "blocked_emails": [],
+  "max_attempts": 3,
+  "last_updated": "2025-09-19T20:18:27.411423"
+}

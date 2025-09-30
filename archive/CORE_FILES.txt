@@ -1,0 +1,41 @@
+# CORE PROJECT FILES - FINAL CLEAN VERSION
+# ========================================
+
+# Main Pipeline Files
+main.py                           # Original main project file
+enhanced_main.py                  # Enhanced main pipeline with GCP integration  
+run_complete_project_fixed.py     # Complete project runner (fixed version)
+utils.py                          # Utility functions
+
+# Alert & Notification System
+email_notifications.py           # Email notification system
+multi_type_anomaly_alerts.py     # Multi-type anomaly detection and alerts
+
+# Dashboard & UI
+enhanced_dashboard.py             # Main dashboard with real-time monitoring
+
+# Core Module Directories
+anomaly_detection/                # Machine learning anomaly detection models
+cloud_integration/                # GCP and cloud platform connectors  
+data_ingestion/                   # Data collection and ingestion modules
+preprocessing/                    # Data preprocessing and cleaning
+reporting/                        # Report generation and analysis
+simulation/                       # Cloud environment simulation
+
+# Essential Data Files
+normal_traffic_data.csv           # Normal network traffic patterns
+attack_scenario_data.csv          # Attack scenario data for testing
+reports/                          # Generated reports and analysis
+
+# Configuration & Documentation
+requirements.txt                  # Python dependencies
+README.md                         # Main project documentation
+PROJECT_OVERVIEW.md               # Project overview and description
+.env                             # Environment variables
+.env.template                    # Environment variables template
+.gitignore                       # Git ignore rules
+
+# Archive Folder
+archive/                         # Non-essential files moved here (35 files archived)
+
+# Note: 35 non-essential files were moved to archive/ folder for clean project structure

@@ -1,0 +1,11 @@
+[
+  {
+    "timestamp": "2025-09-11T00:38:45.859998",
+    "type": "DDoS Login Attack",
+    "email": "test.attacker@malicious.com",
+    "ip_address": "192.168.999.999",
+    "phone_number": null,
+    "attempt_count": 5,
+    "source": "GCP Alert Manager"
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "timestamp": "2025-09-12T19:37:24.462138+00:00",
+  "cpu_usage": 99.6,
+  "duration": 1,
+  "threshold_exceeded": true,
+  "alert_level": "CRITICAL",
+  "instance": "alert-monitor-test",
+  "project": "mimetic-asset-462914-d9"
+}

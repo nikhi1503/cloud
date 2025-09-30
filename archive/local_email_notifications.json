@@ -1,0 +1,42 @@
+[
+  {
+    "type": "LOGIN_SECURITY_ALERT",
+    "timestamp": "2025-09-11T00:21:12.266465",
+    "details": {
+      "target_email": "test@example.com",
+      "attacker_ip": "192.168.1.100",
+      "failed_attempts": 6,
+      "threshold": 5,
+      "time_window_minutes": 5,
+      "detection_time": "2025-09-11 00:21:12"
+    },
+    "email_config": {
+      "from": "nikhil19151915@gmail.com",
+      "to": "itsover999999@gmail.com",
+      "subject": "\ud83d\udea8 LOGIN SECURITY ALERT: 6 Failed Attempts on test@example.com"
+    },
+    "actions_taken": [
+      "Email address temporarily blocked",
+      "IP address blacklisted",
+      "Security incident logged",
+      "GCP alert triggered",
+      "Local notification created"
+    ]
+  },
+  {
+    "type": "DDOS_ALERT",
+    "timestamp": "2025-09-11T00:21:12.268637",
+    "details": {
+      "max_network_traffic": 1500,
+      "max_cpu_usage": 95.5,
+      "attack_duration": 300,
+      "detection_time": "2025-09-11 00:21:12"
+    },
+    "email_config": {
+      "from": "nikhil19151915@gmail.com",
+      "to": "itsover999999@gmail.com",
+      "subject": "\ud83d\udea8 CRITICAL: DDoS Attack Detected - 2025-09-11 00:21:12"
+    },
+    "severity": "CRITICAL"
+  }
+]

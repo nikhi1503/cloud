@@ -1,0 +1,128 @@
+[
+  {
+    "timestamp": "2025-09-11T12:13:20.097309",
+    "type": "Login Security Alert",
+    "email": "hacker@malicious.com",
+    "ip_address": "8.8.8.8",
+    "phone_number": null,
+    "attempt_count": 3,
+    "status": "backup_notification"
+  },
+  {
+    "timestamp": "2025-09-11T12:15:43.456868",
+    "type": "Login Security Alert",
+    "email": "victim1@company.com",
+    "ip_address": "192.168.1.102",
+    "phone_number": null,
+    "attempt_count": 3,
+    "status": "backup_notification"
+  },
+  {
+    "timestamp": "2025-09-11T12:20:13.793159",
+    "type": "Login Security Alert",
+    "email": "victim2@company.com",
+    "ip_address": "192.168.1.102",
+    "phone_number": null,
+    "attempt_count": 3,
+    "status": "backup_notification"
+  },
+  {
+    "timestamp": "2025-09-11T12:29:26.752822",
+    "type": "Login Security Alert",
+    "email": "victim1@company.com",
+    "ip_address": "192.168.1.102",
+    "phone_number": null,
+    "attempt_count": 3,
+    "status": "backup_notification"
+  },
+  {
+    "timestamp": "2025-09-11T12:33:57.088640",
+    "type": "Login Security Alert",
+    "email": "victim2@company.com",
+    "ip_address": "192.168.1.102",
+    "phone_number": null,
+    "attempt_count": 3,
+    "status": "backup_notification"
+  },
+  {
+    "timestamp": "2025-09-11T12:38:27.426073",
+    "type": "Login Security Alert",
+    "email": "admin@target.com",
+    "ip_address": "192.168.1.102",
+    "phone_number": null,
+    "attempt_count": 3,
+    "status": "backup_notification"
+  },
+  {
+    "timestamp": "2025-09-11T12:51:25.664641",
+    "type": "Login Security Alert",
+    "email": "victim1@company.com",
+    "ip_address": "192.168.1.102",
+    "phone_number": null,
+    "attempt_count": 3,
+    "status": "backup_notification"
+  },
+  {
+    "timestamp": "2025-09-11T14:14:15.946378",
+    "type": "Login Security Alert",
+    "email": "victim2@company.com",
+    "ip_address": "192.168.1.102",
+    "phone_number": null,
+    "attempt_count": 3,
+    "status": "backup_notification"
+  },
+  {
+    "timestamp": "2025-09-11T14:18:46.283411",
+    "type": "Login Security Alert",
+    "email": "admin@target.com",
+    "ip_address": "192.168.1.102",
+    "phone_number": null,
+    "attempt_count": 3,
+    "status": "backup_notification"
+  },
+  {
+    "timestamp": "2025-09-12T16:12:56.151922",
+    "type": "Login Security Alert",
+    "email": "victim1@company.com",
+    "ip_address": "192.168.1.102",
+    "phone_number": null,
+    "attempt_count": 3,
+    "status": "backup_notification"
+  },
+  {
+    "timestamp": "2025-09-12T16:17:26.488885",
+    "type": "Login Security Alert",
+    "email": "victim2@company.com",
+    "ip_address": "192.168.1.102",
+    "phone_number": null,
+    "attempt_count": 3,
+    "status": "backup_notification"
+  },
+  {
+    "timestamp": "2025-09-12T16:22:58.263849",
+    "type": "Login Security Alert",
+    "email": "victim1@company.com",
+    "ip_address": "192.168.1.102",
+    "phone_number": null,
+    "attempt_count": 3,
+    "status": "backup_notification"
+  },
+  {
+    "timestamp": "2025-09-12T16:27:28.599809",
+    "type": "Login Security Alert",
+    "email": "victim2@company.com",
+    "ip_address": "192.168.1.102",
+    "phone_number": null,
+    "attempt_count": 3,
+    "status": "backup_notification"
+  },
+  {
+    "timestamp": "2025-09-12T19:19:46.903977",
+    "type": "Login Security Alert",
+    "email": "test@company.com",
+    "ip_address": "203.0.113.50",
+    "phone_number": null,
+    "attempt_count": 2,
+    "status": "backup_notification"
+  }
+]

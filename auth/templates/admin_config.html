@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Configuration - Threat Detection System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .config-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .admin-account {
+            background: #f8f9fa;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        .password-configured {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .password-missing {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        .ip-range {
+            background: #e7f3ff;
+            border: 1px solid #0084ff;
+            padding: 8px 12px;
+            margin: 5px;
+            border-radius: 20px;
+            display: inline-block;
+            font-family: monospace;
+        }
+        .btn-group .btn-sm {
+            margin: 2px;
+        }
+        .admin-account {
+            transition: all 0.3s ease;
+        }
+        .admin-account:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-shield-alt"></i> Threat Detection System
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="{{ url_for('dashboard') }}">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a class="nav-link" href="{{ url_for('admin_panel') }}">
+                    <i class="fas fa-cog"></i> Admin Panel
+                </a>
+                <a class="nav-link" href="{{ url_for('logout') }}">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="config-card">
+                    <h1><i class="fas fa-cog"></i> Admin Configuration from .env File</h1>
+                    <p class="lead">System configuration loaded from environment variables</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="row">
+                    <div class="col-12">
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ 'success' if category == 'success' else 'danger' if category == 'error' else 'warning' }} alert-dismissible fade show">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <div class="row">
+            <!-- System Configuration -->
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-header bg-info text-white">
+                        <h5><i class="fas fa-server"></i> System Configuration</h5>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-borderless">
+                            <tbody>
+                                <tr>
+                                    <td><strong>Business Hours:</strong></td>
+                                    <td>{{ config.business_hours }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Timezone:</strong></td>
+                                    <td>{{ config.timezone }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Total Admin Accounts:</strong></td>
+                                    <td><span class="badge bg-primary">{{ config.total_admin_accounts }}</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Configured Passwords:</strong></td>
+                                    <td><span class="badge bg-success">{{ config.total_configured_passwords }}</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Protected IP Ranges -->
+            <div class="col-md-6">
+                <div class="card h-100">
+                    <div class="card-header bg-warning text-dark">
+                        <h5><i class="fas fa-network-wired"></i> Protected IP Ranges</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted">These IP ranges are never blocked:</p>
+                        {% for ip_range in config.protected_ip_ranges %}
+                            <span class="ip-range">{{ ip_range }}</span>
+                        {% endfor %}
+                        {% if not config.protected_ip_ranges %}
+                            <p class="text-muted">No protected IP ranges configured</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Accounts -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <h5><i class="fas fa-users-cog"></i> Admin Accounts Configuration</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted">Admin accounts configured in the .env file with ADMIN_EMAILS, PROTECTED_ACCOUNTS, and ADMIN_PASSWORDS:</p>
+                        
+                        {% for account in config.admin_accounts %}
+                            <div class="admin-account">
+                                <div class="row align-items-center">
+                                    <div class="col-md-4">
+                                        <h6><i class="fas fa-user-shield"></i> {{ account.email }}</h6>
+                                    </div>
+                                    <div class="col-md-2">
+                                        {% if account.has_password %}
+                                            <span class="badge bg-success">
+                                                <i class="fas fa-key"></i> Password Set
+                                            </span>
+                                        {% else %}
+                                            <span class="badge bg-warning">
+                                                <i class="fas fa-exclamation-triangle"></i> Default Password
+                                            </span>
+                                        {% endif %}
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="btn-group" role="group">
+                                            <!-- Change Password Button -->
+                                            <button type="button" class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#changePasswordModal" 
+                                                    onclick="setChangePasswordEmail('{{ account.email }}')">
+                                                <i class="fas fa-key"></i> Change Password
+                                            </button>
+                                            
+                                            <!-- Update IP Ranges Button -->
+                                            <button type="button" class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#updateIPModal" 
+                                                    onclick="setUpdateIPEmail('{{ account.email }}')">
+                                                <i class="fas fa-network-wired"></i> Update IPs
+                                            </button>
+                                            
+                                            <!-- Remove Account Button -->
+                                            <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#removeAccountModal" 
+                                                    onclick="setRemoveEmail('{{ account.email }}')">
+                                                <i class="fas fa-trash"></i> Remove
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                        
+                        <!-- Add New Admin Account Button -->
+                        <div class="text-center mt-3">
+                            <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addAccountModal">
+                                <i class="fas fa-plus"></i> Add New Admin Account
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Configuration Instructions -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header bg-dark text-white">
+                        <h5><i class="fas fa-file-code"></i> Configuration Instructions</h5>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>To modify admin accounts, edit the .env file:</strong></p>
+                        <pre class="bg-light p-3 rounded"><code># Admin Access Configuration
+ADMIN_EMAILS=admin@example.com,root@localhost
+ADMIN_IPS=127.0.0.1,192.168.1.0/24,10.0.0.0/8
+PROTECTED_ACCOUNTS=admin@system.local,test@admin.com
+
+# Admin Password Configuration (email:password format)
+ADMIN_PASSWORDS=admin@example.com:securepass123,root@localhost:rootpass456</code></pre>
+                        <div class="alert alert-info mt-3">
+                            <i class="fas fa-info-circle"></i>
+                            <strong>Note:</strong> After modifying the .env file, restart the application for changes to take effect.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add New Admin Account Modal -->
+    <div class="modal fade" id="addAccountModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-plus"></i> Add New Admin Account</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form method="POST" action="{{ url_for('add_admin_account') }}">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="addEmail" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="addEmail" name="email" required>
+                            <div id="emailValidationMessage" class="invalid-feedback d-none"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="addPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="addPassword" name="password" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="addIPRanges" class="form-label">IP Ranges (optional)</label>
+                            <input type="text" class="form-control" id="addIPRanges" name="ip_ranges" 
+                                   placeholder="192.168.1.0/24, 10.0.0.0/8">
+                            <div id="ipValidationMessage" class="invalid-feedback d-none"></div>
+                            <div class="form-text">Comma-separated list of IP ranges (CIDR notation)</div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-success">Add Account</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div class="modal fade" id="changePasswordModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-key"></i> Change Password</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form method="POST" action="{{ url_for('change_admin_password') }}">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="changePasswordEmail" name="email" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label for="newPassword" class="form-label">New Password</label>
+                            <input type="password" class="form-control" id="newPassword" name="new_password" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-warning">Change Password</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Update IP Ranges Modal -->
+    <div class="modal fade" id="updateIPModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-network-wired"></i> Update IP Ranges</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form method="POST" action="{{ url_for('update_admin_ip_ranges') }}">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="updateIPEmail" name="email" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label for="newIPRanges" class="form-label">IP Ranges</label>
+                            <input type="text" class="form-control" id="newIPRanges" name="ip_ranges" 
+                                   placeholder="192.168.1.0/24, 10.0.0.0/8">
+                            <div class="form-text">Comma-separated list of IP ranges (CIDR notation). Leave empty to remove all ranges.</div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-info">Update IP Ranges</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Remove Account Modal -->
+    <div class="modal fade" id="removeAccountModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-exclamation-triangle"></i> Remove Admin Account</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form method="POST" action="{{ url_for('remove_admin_account') }}">
+                    <div class="modal-body">
+                        <div class="alert alert-warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <strong>Warning:</strong> This action cannot be undone. The admin account will be permanently removed.
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email Address to Remove</label>
+                            <input type="email" class="form-control" id="removeEmail" name="email" readonly>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-danger">Remove Account</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Existing admin emails and IP ranges (passed from backend)
+        const existingEmails = {{ config.protected_emails | tojson }};
+        const existingIPRanges = {{ config.protected_ip_ranges | tojson }};
+        
+        // JavaScript functions to set modal data
+        function setChangePasswordEmail(email) {
+            document.getElementById('changePasswordEmail').value = email;
+        }
+        
+        function setUpdateIPEmail(email) {
+            document.getElementById('updateIPEmail').value = email;
+        }
+        
+        function setRemoveEmail(email) {
+            document.getElementById('removeEmail').value = email;
+        }
+        
+        // Email and IP validation for add admin form
+        document.addEventListener('DOMContentLoaded', function() {
+            const addEmailInput = document.getElementById('addEmail');
+            const addIPInput = document.getElementById('addIPRanges');
+            const emailValidationMessage = document.getElementById('emailValidationMessage');
+            const ipValidationMessage = document.getElementById('ipValidationMessage');
+            const addAccountForm = addEmailInput.closest('form');
+            const submitButton = addAccountForm.querySelector('button[type="submit"]');
+            
+            // Real-time validation on input
+            addEmailInput.addEventListener('input', function() {
+                validateForm();
+            });
+            
+            addIPInput.addEventListener('input', function() {
+                validateForm();
+            });
+            
+            // Validation on form submit
+            addAccountForm.addEventListener('submit', function(e) {
+                if (!validateForm()) {
+                    e.preventDefault(); // Prevent form submission
+                    return false;
+                }
+            });
+            
+            function validateForm() {
+                const emailValid = validateEmail();
+                const ipValid = validateIP();
+                const isFormValid = emailValid && ipValid;
+                
+                submitButton.disabled = !isFormValid;
+                return isFormValid;
+            }
+            
+            function validateEmail() {
+                const emailValue = addEmailInput.value.toLowerCase().trim();
+                const isEmailEmpty = emailValue === '';
+                const isDuplicate = existingEmails.map(email => email.toLowerCase()).includes(emailValue);
+                
+                // Clear previous validation states
+                addEmailInput.classList.remove('is-invalid', 'is-valid');
+                emailValidationMessage.classList.add('d-none');
+                
+                if (isEmailEmpty) {
+                    return true; // Don't show validation for empty field (required attribute handles this)
+                }
+                
+                if (isDuplicate) {
+                    // Show error for duplicate email
+                    addEmailInput.classList.add('is-invalid');
+                    emailValidationMessage.textContent = 'Email is already existing in the protected list';
+                    emailValidationMessage.classList.remove('d-none');
+                    return false;
+                } else {
+                    // Show success for valid email
+                    addEmailInput.classList.add('is-valid');
+                    return true;
+                }
+            }
+            
+            function validateIP() {
+                const ipValue = addIPInput.value.trim();
+                const isIPEmpty = ipValue === '';
+                
+                // Clear previous validation states
+                addIPInput.classList.remove('is-invalid', 'is-valid');
+                ipValidationMessage.classList.add('d-none');
+                
+                if (isIPEmpty) {
+                    return true; // IP is optional, so empty is valid
+                }
+                
+                // Split comma-separated IP ranges and check each one
+                const inputIPs = ipValue.split(',').map(ip => ip.trim()).filter(ip => ip.length > 0);
+                const duplicateIPs = [];
+                
+                for (const inputIP of inputIPs) {
+                    if (existingIPRanges.includes(inputIP)) {
+                        duplicateIPs.push(inputIP);
+                    }
+                }
+                
+                if (duplicateIPs.length > 0) {
+                    // Show error for duplicate IP ranges
+                    addIPInput.classList.add('is-invalid');
+                    ipValidationMessage.textContent = `IP range(s) already existing: ${duplicateIPs.join(', ')}`;
+                    ipValidationMessage.classList.remove('d-none');
+                    return false;
+                } else {
+                    // Show success for valid IP ranges
+                    addIPInput.classList.add('is-valid');
+                    return true;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

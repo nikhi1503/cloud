@@ -1,0 +1,19 @@
+[
+  {
+    "type": "DDoS_LOGIN_ATTACK",
+    "timestamp": "2025-09-10T23:16:58.657856",
+    "target_email": "hacker@malicious.com",
+    "attacker_ip": "127.0.0.1",
+    "attempts_count": 0,
+    "time_window_minutes": 5,
+    "severity": "HIGH",
+    "protected_account": false,
+    "account_blocked": false,
+    "actions_taken": [
+      "Email blocked",
+      "IP blacklisted",
+      "Alert sent",
+      "Incident logged"
+    ]
+  }
+]

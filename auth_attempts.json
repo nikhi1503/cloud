@@ -1,0 +1,114 @@
+{
+  "attempts": {
+    "nikhilsg19151915@gmail.com": [
+      {
+        "attempt_id": "79166243",
+        "timestamp": "2025-09-22T12:34:56.872381",
+        "ip_address": "127.0.0.1",
+        "success": true,
+        "blocked": false,
+        "protected_account": true
+      },
+      {
+        "attempt_id": "f95e50e2",
+        "timestamp": "2025-09-22T12:35:23.660143",
+        "ip_address": "127.0.0.1",
+        "success": true,
+        "blocked": false,
+        "protected_account": true
+      },
+      {
+        "attempt_id": "1b7180c8",
+        "timestamp": "2025-09-22T12:36:35.051809",
+        "ip_address": "127.0.0.1",
+        "success": true,
+        "blocked": false,
+        "protected_account": true
+      },
+      {
+        "attempt_id": "7384797d",
+        "timestamp": "2025-09-22T12:37:13.059042",
+        "ip_address": "127.0.0.1",
+        "success": true,
+        "blocked": false,
+        "protected_account": true
+      },
+      {
+        "attempt_id": "5ce80c7c",
+        "timestamp": "2025-09-22T12:37:41.528038",
+        "ip_address": "127.0.0.1",
+        "success": false,
+        "blocked": false,
+        "protected_account": true
+      },
+      {
+        "attempt_id": "905d0439",
+        "timestamp": "2025-09-22T12:37:47.152054",
+        "ip_address": "127.0.0.1",
+        "success": true,
+        "blocked": false,
+        "protected_account": true
+      },
+      {
+        "attempt_id": "22c7cb08",
+        "timestamp": "2025-09-22T12:39:04.028731",
+        "ip_address": "127.0.0.1",
+        "success": false,
+        "blocked": false,
+        "protected_account": true
+      }
+    ],
+    "demo1@gmail.com": [
+      {
+        "attempt_id": "2177bdb6",
+        "timestamp": "2025-09-22T12:34:38.638321",
+        "ip_address": "127.0.0.1",
+        "success": false,
+        "blocked": false,
+        "protected_account": true
+      },
+      {
+        "attempt_id": "d5681f9f",
+        "timestamp": "2025-09-22T12:34:44.874383",
+        "ip_address": "127.0.0.1",
+        "success": false,
+        "blocked": false,
+        "protected_account": true
+      },
+      {
+        "attempt_id": "e7c75cb0",
+        "timestamp": "2025-09-22T12:34:50.587778",
+        "ip_address": "127.0.0.1",
+        "success": false,
+        "blocked": false,
+        "protected_account": true
+      },
+      {
+        "attempt_id": "ff595b01",
+        "timestamp": "2025-09-22T12:35:17.459590",
+        "ip_address": "127.0.0.1",
+        "success": false,
+        "blocked": false,
+        "protected_account": true
+      },
+      {
+        "attempt_id": "7cefbc58",
+        "timestamp": "2025-09-22T12:36:28.186493",
+        "ip_address": "127.0.0.1",
+        "success": false,
+        "blocked": false,
+        "protected_account": true
+      }
+    ]
+  },
+  "blocked_ips": [
+    "192.168.1.100",
+    "8.8.8.8",
+    "203.0.113.100"
+  ],
+  "blocked_emails": [
+    "test@example.com"
+  ],
+  "max_attempts": 2,
+  "last_updated": "2025-09-22T12:40:25.710593"
+}

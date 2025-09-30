@@ -1,0 +1,29 @@
+[
+  {
+    "timestamp": "2025-09-18T17:35:17.277368",
+    "type": "Login Security Alert",
+    "email": "test@example.com",
+    "ip_address": "203.0.113.100",
+    "phone_number": null,
+    "attempt_count": 2,
+    "status": "backup_notification"
+  },
+  {
+    "timestamp": "2025-09-18T17:35:50.148519",
+    "type": "Login Security Alert",
+    "email": "test@example.com",
+    "ip_address": "203.0.113.100",
+    "phone_number": null,
+    "attempt_count": 3,
+    "status": "backup_notification"
+  },
+  {
+    "timestamp": "2025-09-18T17:36:23.326510",
+    "type": "Login Security Alert",
+    "email": "test@example.com",
+    "ip_address": "203.0.113.100",
+    "phone_number": null,
+    "attempt_count": 4,
+    "status": "backup_notification"
+  }
+]
